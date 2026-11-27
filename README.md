@@ -289,3 +289,19 @@ Nazwy w kodzie są po angielsku, komunikaty dla gracza po polsku. Komentarze są
 ### `LootMasterApp`
 
 Ustawia motyw (grafit, ciemna czerwień, przygaszone złoto) i otwiera ekran tytułowy. Ekrany biorą kontrolery z `app.controllers`. Odświeżają pojedyncze widgety: pasek stanu, wiersze tabeli, treść karty. Nie przeładowują całej aplikacji po zakupie czy wyprawie.
+
+Odpowiedzi na pytania:
+
+Framework i działanie?
+Projekt używa Pythona i frameworka Textual
+
+MVC - foldery models views controllers
+Przepływ jest rozszerzony o dwie warstwy: usługi w services/ realizują reguły gry, a repozytoria w repositories/ wykonują zapytania do SQLite. Przykładowo: widok ekwipunku → kontroler ekwipunku → usługa ekwipunku → repozytorium → baza danych; wynik wraca do widoku. Warstwy są składane w bootstrap.py.
+
+Gdzie przechowywane są dane ?
+Dane w tym projekcie są przechowywane lokalnie w bazie SQLite — w pliku data/lootmaster.db
+Przy uruchomieniu bootstrap.py tworzy kontekst aplikacji: inicjalizuje bazę, uruchamia migracje i uzupełnia dane startowe.
+Schemat bazy w database/schema.sql definiuje tabele,
+  
+Repozytoria w repositories/ wykonują zapytania SQL. Na przykład CharacterRepository odczytuje i zapisuje postać, a InventoryRepository pobiera i aktualizuje zawartość ekwipunku. Wyniki zapytań są zamieniane na obiekty modeli.
+Usługi w services/ stosują reguły gry i korzystają z repozytoriów. Widoki nie wykonują SQL bezpośrednio.
